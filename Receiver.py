@@ -5,7 +5,7 @@ def show_packet(packet):
 
     if ICMP in packet:
 
-        if packet[ICMP].type == 8 or packet[ICMP].type == 0:
+        if packet[ICMP].type == 8:
 
             if Raw in packet:
 
