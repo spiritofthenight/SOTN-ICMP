@@ -1,9 +1,8 @@
-
 from scapy.all import IP, ICMP, Raw, sniff
 
 def show_packet(packet):
     
-    if packet[IP].src != "Your PC Ip address":
+    if packet[IP].src != "Your Receiver IP address here": # replace the IP address of the receiver computer here
 
         if ICMP in packet:
 
@@ -22,5 +21,5 @@ def show_packet(packet):
 
 print("~~~ SOTN ICMP Receiver ~~~")
 print("Listening for incoming messages...\n")
-
-sniff(iface="Ethernet 2", filter="icmp", prn=show_packet)
+        # replace your network interface name here
+sniff(iface="Your Network InterFace name here", filter="icmp", prn=show_packet)
