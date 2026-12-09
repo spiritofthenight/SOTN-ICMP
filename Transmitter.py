@@ -6,14 +6,14 @@ while True:
 
     message = input("You Sent: ")
 
-    if message == "EOF":
+    if message == "EOF": # custom signal to terminate the transmitter
         break
 
     message = message.encode("ascii")
 
     payload = b"SOTN" + message
-
-    packet = IP(dst="192.168.1.3") / ICMP(type=8) / Raw(load=payload)
+            # replace this with your Transmitter PC IP address e.g: 192.168.1.2
+    packet = IP(dst="Replace this with your PC IP address") / ICMP(type=8) / Raw(load=payload)
 
     send(packet, verbose=0)
 
